@@ -1,0 +1,61 @@
+<!-- 在原有生日页面head中添加以下微信专用meta标签 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="x-ua-compatible" content="IE=edge">
+
+
+<!-- 微信JS-SDK配置（如需使用分享功能） -->
+<script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+<script>
+// 微信配置（需要后端支持）
+wx.config({
+    debug: false,
+    appId: '你的AppID',
+    timestamp: 0, // 需要后端生成
+    nonceStr: '', // 需要后端生成
+    signature: '', // 需要后端生成
+    jsApiList: [
+        'onMenuShareTimeline',
+        'onMenuShareAppMessage',
+        'onMenuShareQQ',
+        'onMenuShareWeibo'
+    ]
+});
+
+
+// 设置分享内容
+wx.ready(function() {
+    wx.onMenuShareTimeline({
+        title: '宋苗苗生日快乐！',
+        link: window.location.href,
+        imgUrl: 'https://yourdomain.com/birthday_share.jpg',
+        success: function() {
+            console.log('分享到朋友圈成功');
+        }
+    });
+    
+    wx.onMenuShareAppMessage({
+        title: '生日祝福',
+        desc: '送给宋苗苗的特别生日祝福页面',
+        link: window.location.href,
+        imgUrl: 'https://yourdomain.com/birthday_share.jpg',
+        success: function() {
+            console.log('分享给朋友成功');
+        }
+    });
+});
+</script>
+
+
+<!-- 微信音频播放自动播放解决方案 -->
+<script>
+document.addEventListener("WeixinJSBridgeReady", function() {
+    // 微信环境下自动播放音频
+    var audio = document.getElementById('bgMusic');
+    if(audio) {
+        audio.play();
+    }
+}, false);
+</script>
